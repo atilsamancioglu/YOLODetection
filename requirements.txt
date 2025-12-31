@@ -1,0 +1,42 @@
+# YOLO Hand Gesture Detection - Requirements
+# ==========================================
+
+# Core Dependencies
+# -----------------
+# Ultralytics YOLO - Official YOLOv8 implementation
+ultralytics>=8.0.0
+
+# OpenCV - Computer vision and webcam handling
+opencv-python>=4.8.0
+
+# NumPy - Array operations
+numpy>=1.24.0
+
+# Python-dotenv - Environment variable management
+python-dotenv>=1.0.0
+
+# Optional Dependencies for Enhanced Functionality
+# ------------------------------------------------
+# Pillow - Image processing (installed with ultralytics)
+# Pillow>=10.0.0
+
+# PyTorch - Deep learning framework (installed with ultralytics)
+# torch>=2.0.0
+# torchvision>=0.15.0
+
+# Additional Utilities
+# --------------------
+# Pandas - Data manipulation (useful for logging detections)
+pandas>=2.0.0
+
+# Matplotlib - Visualization (useful for analysis)
+matplotlib>=3.7.0
+
+# Notes:
+# ------
+# 1. PyTorch will be automatically installed by ultralytics
+# 2. For GPU support, install PyTorch with CUDA separately:
+#    pip install torch torchvision --index-url https://download.pytorch.org/whl/cu118
+# 3. For Mac M1/M2 users, PyTorch MPS (Metal Performance Shaders) is supported
+# 4. Minimum Python version: 3.8+
+
