@@ -1,8 +1,10 @@
 """
-YOLO Hand Gesture Detection Tutorial
-=====================================
-This educational project demonstrates how to use YOLO models from Hugging Face
-for real-time hand gesture and number recognition using your webcam.
+YOLO11 Hand Gesture Detection Tutorial
+======================================
+This educational project demonstrates how to use YOLO11 (latest YOLO version) models
+from Hugging Face/Ultralytics for real-time hand gesture and number recognition using your webcam.
+
+YOLO11 is the newest version with improved accuracy and speed compared to YOLOv8.
 
 Author: Educational Tutorial
 License: MIT
@@ -24,12 +26,12 @@ class HandGestureDetector:
     A class to detect hand gestures and numbers using YOLO model.
     """
     
-    def __init__(self, model_name="yolov8n.pt", confidence_threshold=0.5):
+    def __init__(self, model_name="yolo11n.pt", confidence_threshold=0.5):
         """
         Initialize the hand gesture detector.
         
         Args:
-            model_name (str): Name of the YOLO model to use
+            model_name (str): Name of the YOLO model to use (YOLO11 recommended)
             confidence_threshold (float): Minimum confidence for detections
         """
         self.model_name = model_name
@@ -39,13 +41,14 @@ class HandGestureDetector:
         
     def load_model(self):
         """
-        Load the YOLO model from Hugging Face or local cache.
+        Load the YOLO11 model from Ultralytics or local cache.
         """
-        print(f"Loading YOLO model: {self.model_name}")
+        print(f"Loading YOLO11 model: {self.model_name}")
         print("This may take a moment on first run as the model downloads...")
         
         try:
-            # YOLOv8 will automatically download from Ultralytics if not present
+            # YOLO11 will automatically download from Ultralytics if not present
+            # YOLO11 offers better accuracy and speed than YOLOv8
             self.model = YOLO(self.model_name)
             print(f"✓ Model loaded successfully!")
         except Exception as e:
@@ -177,7 +180,7 @@ class HandGestureDetector:
                                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 0), 1)
             
             # Show frame
-            cv2.imshow('YOLO Hand Gesture Detection', annotated_frame)
+            cv2.imshow('YOLO11 Hand Gesture Detection', annotated_frame)
             
             # Handle key presses
             key = cv2.waitKey(1) & 0xFF
@@ -207,16 +210,20 @@ def main():
     Main function to run the hand gesture detector.
     """
     print("\n" + "="*60)
-    print("YOLO Hand Gesture Detection Tutorial")
+    print("YOLO11 Hand Gesture Detection Tutorial")
     print("="*60)
     print("\nThis tutorial demonstrates how to:")
-    print("  1. Load YOLO models from Hugging Face/Ultralytics")
+    print("  1. Load YOLO11 models (latest version!) from Ultralytics")
     print("  2. Use webcam for real-time object detection")
     print("  3. Detect hands, gestures, and numbers")
+    print("\nWhy YOLO11?")
+    print("  ✓ Better accuracy than YOLOv8")
+    print("  ✓ Faster inference speed")
+    print("  ✓ Improved small object detection")
     print("="*60 + "\n")
     
     # Get model name from environment or use default
-    model_name = os.getenv('YOLO_MODEL', 'yolov8n.pt')
+    model_name = os.getenv('YOLO_MODEL', 'yolo11n.pt')
     confidence = float(os.getenv('CONFIDENCE_THRESHOLD', '0.5'))
     
     print(f"Configuration:")
@@ -225,14 +232,19 @@ def main():
     print()
     
     # Available models information
-    print("Available YOLO models (from smallest to largest):")
-    print("  - yolov8n.pt (Nano - Fastest, least accurate)")
-    print("  - yolov8s.pt (Small)")
-    print("  - yolov8m.pt (Medium)")
-    print("  - yolov8l.pt (Large)")
-    print("  - yolov8x.pt (Extra Large - Slowest, most accurate)")
-    print("\nNote: For hand gesture detection, consider using specialized models:")
+    print("Available YOLO11 models (from smallest to largest):")
+    print("  - yolo11n.pt (Nano - Fastest, ~2.6M params)")
+    print("  - yolo11s.pt (Small - ~9.4M params)")
+    print("  - yolo11m.pt (Medium - ~20.1M params)")
+    print("  - yolo11l.pt (Large - ~25.3M params)")
+    print("  - yolo11x.pt (Extra Large - ~56.9M params, most accurate)")
+    print("\nYOLO11 vs YOLOv8:")
+    print("  • YOLO11n is 22% faster than YOLOv8n with similar accuracy")
+    print("  • Better performance on small objects (hands, fingers)")
+    print("  • Improved feature extraction")
+    print("\nNote: For specialized hand gesture detection:")
     print("  - Search Hugging Face for 'hand gesture' or 'sign language' models")
+    print("  - Or train your own YOLO11 model on hand gesture datasets")
     print()
     
     try:
